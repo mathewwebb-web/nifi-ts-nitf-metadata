@@ -37,8 +37,8 @@ perl C:\Image-ExifTool-13.51\exiftool -ver
 ### 1. Script Files
 
 Copy the Groovy scripts to a location accessible by NiFi:
-- `ExtractTSMetadata_fixed.groovy` - For Transport Stream files
-- `ExtractNITFMetadata_fixed.groovy` - For NITF files
+- `ExtractTSMetadata.groovy` - For Transport Stream files
+- `ExtractNITFMetadata.groovy` - For NITF files
 
 Recommended location: `C:\nifi-scripts\groovy\`
 
@@ -48,7 +48,7 @@ Recommended location: `C:\nifi-scripts\groovy\`
 1. Drag `ExecuteScript` processor onto the canvas
 2. Configure properties:
    - **Script Engine**: `Groovy`
-   - **Script File**: `C:\nifi-scripts\groovy\ExtractTSMetadata_fixed.groovy`
+   - **Script File**: `C:\nifi-scripts\groovy\ExtractTSMetadata.groovy`
    - Leave **Script Body** empty
 3. Auto-terminate the `failure` relationship
 
@@ -56,7 +56,7 @@ Recommended location: `C:\nifi-scripts\groovy\`
 1. Drag `ExecuteScript` processor onto the canvas
 2. Configure properties:
    - **Script Engine**: `Groovy`
-   - **Script File**: `C:\nifi-scripts\groovy\ExtractNITFMetadata_fixed.groovy`
+   - **Script File**: `C:\nifi-scripts\groovy\ExtractNITFMetadata.groovy`
    - Leave **Script Body** empty
 3. Auto-terminate the `failure` relationship
 

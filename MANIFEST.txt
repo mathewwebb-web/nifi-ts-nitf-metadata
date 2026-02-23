@@ -7,13 +7,13 @@ Version: 1.0
 PRODUCTION FILES (Deploy these)
 ================================
 
-nifi-processors/ExtractTSMetadata_fixed.groovy
+nifi-processors/ExtractTSMetadata.groovy
   - Groovy script for NiFi ExecuteScript processor
   - Extracts metadata from EVERY MISB frame in TS files
   - Outputs: Attributes (summary) + JSON content (all frames)
   - Size: ~8 KB
 
-nifi-processors/ExtractNITFMetadata_fixed.groovy
+nifi-processors/ExtractNITFMetadata.groovy
   - Groovy script for NiFi ExecuteScript processor
   - Extracts all NITF header metadata
   - Outputs: Attributes with NITF fields

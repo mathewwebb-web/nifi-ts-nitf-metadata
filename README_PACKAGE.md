@@ -12,8 +12,8 @@ Created: 2026-02-24
 TS-NITF-Metadata-Extraction/
 │
 ├── nifi-processors/
-│   ├── ExtractTSMetadata_fixed.groovy      # Production TS extraction script
-│   └── ExtractNITFMetadata_fixed.groovy    # Production NITF extraction script
+│   ├── ExtractTSMetadata.groovy      # Production TS extraction script
+│   └── ExtractNITFMetadata.groovy    # Production NITF extraction script
 │
 ├── automation-scripts/
 │   ├── setup_nifi_processors.py            # Create processors via REST API
@@ -158,7 +158,7 @@ System.FileSize: 8.2 MB
 
 2. **Configure processors** in NiFi:
    - Script Engine: Groovy
-   - Script File: `/opt/nifi/scripts/ExtractTSMetadata_fixed.groovy`
+   - Script File: `/opt/nifi/scripts/ExtractTSMetadata.groovy`
 
 3. **Integrate into flows**:
    - Add after GetFile processors

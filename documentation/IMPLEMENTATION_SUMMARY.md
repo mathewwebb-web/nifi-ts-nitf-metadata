@@ -9,7 +9,7 @@
 
 Created two production-ready Groovy scripts:
 
-**ExtractTSMetadata_fixed.groovy**
+**ExtractTSMetadata.groovy**
 - Extracts MISB metadata from Transport Stream files
 - Processes all MISB frames and calculates GPS bounds (min/max lat/lon)
 - Summarizes temporal range (first/last GPS timestamps)
@@ -18,7 +18,7 @@ Created two production-ready Groovy scripts:
 - Uses `InputStreamCallback` for correct NiFi flowfile handling
 - Windows-compatible command execution via `cmd /c`
 
-**ExtractNITFMetadata_fixed.groovy**
+**ExtractNITFMetadata.groovy**
 - Extracts NITF header metadata
 - Processes image segments, security classifications
 - Extracts GPS coordinates when available
@@ -142,8 +142,8 @@ Contains:
 ```
 mft-scripts/
 ├── groovy/
-│   ├── ExtractTSMetadata_fixed.groovy          # Production TS script
-│   ├── ExtractNITFMetadata_fixed.groovy        # Production NITF script
+│   ├── ExtractTSMetadata.groovy          # Production TS script
+│   ├── ExtractNITFMetadata.groovy        # Production NITF script
 │   └── TestMinimal.groovy                      # Minimal test script
 └── README.md                                    # Complete documentation
 ```
@@ -158,7 +158,7 @@ mft-scripts/
 ├── check_flow_stats.py                         # Monitor statistics
 ├── check_connections.py                        # Validate connections
 ├── reconfigure_for_real_files.py               # Switch to real test data
-└── update_to_fixed_scripts.py                  # Update processor scripts
+└── update_processor_scripts.py                 # Update processor scripts
 ```
 
 ## Verification Steps
@@ -184,11 +184,11 @@ perl C:\Image-ExifTool-13.51\exiftool -U -b -X -c "%-.6f" canberra.nitf | head -
 2. Create two ExecuteScript processors:
    - Name: "Extract TS Metadata"
    - Script Engine: Groovy
-   - Script File: `C:\Users\mathe\Desktop\HeleusDev\mft-scripts\groovy\ExtractTSMetadata_fixed.groovy`
+   - Script File: `C:\Users\mathe\Desktop\HeleusDev\mft-scripts\groovy\ExtractTSMetadata.groovy`
 
    - Name: "Extract NITF Metadata"
    - Script Engine: Groovy
-   - Script File: `C:\Users\mathe\Desktop\HeleusDev\mft-scripts\groovy\ExtractNITFMetadata_fixed.groovy`
+   - Script File: `C:\Users\mathe\Desktop\HeleusDev\mft-scripts\groovy\ExtractNITFMetadata.groovy`
 
 3. Create GetFile processors pointing to test data directory
 4. Create LogAttribute processors to view output

@@ -24,7 +24,7 @@ curl -k https://localhost:8443/nifi
    - Double-click to configure:
      - Name: `Extract TS Metadata`
      - Script Engine: `Groovy`
-     - Script File: `C:\Users\mathe\Desktop\HeleusDev\mft-scripts\groovy\ExtractTSMetadata_fixed.groovy`
+     - Script File: `C:\Users\mathe\Desktop\HeleusDev\mft-scripts\groovy\ExtractTSMetadata.groovy`
    - Settings tab → Auto-terminate `failure` relationship
    - Apply
 
@@ -33,7 +33,7 @@ curl -k https://localhost:8443/nifi
    - Double-click to configure:
      - Name: `Extract NITF Metadata`
      - Script Engine: `Groovy`
-     - Script File: `C:\Users\mathe\Desktop\HeleusDev\mft-scripts\groovy\ExtractNITFMetadata_fixed.groovy`
+     - Script File: `C:\Users\mathe\Desktop\HeleusDev\mft-scripts\groovy\ExtractNITFMetadata.groovy`
    - Settings tab → Auto-terminate `failure` relationship
    - Apply
 
@@ -152,8 +152,8 @@ File.FileType: NITF
 All files located in: `C:\Users\mathe\Desktop\HeleusDev\mft-scripts\`
 
 **Core Scripts:**
-- `groovy/ExtractTSMetadata_fixed.groovy` - Production TS extraction
-- `groovy/ExtractNITFMetadata_fixed.groovy` - Production NITF extraction
+- `groovy/ExtractTSMetadata.groovy` - Production TS extraction
+- `groovy/ExtractNITFMetadata.groovy` - Production NITF extraction
 
 **Documentation:**
 - `README.md` - Complete reference documentation
