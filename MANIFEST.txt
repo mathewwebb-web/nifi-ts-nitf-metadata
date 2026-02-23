@@ -1,0 +1,140 @@
+TS/NITF METADATA EXTRACTION - PACKAGE MANIFEST
+================================================
+
+Package Created: 2026-02-24
+Version: 1.0
+
+PRODUCTION FILES (Deploy these)
+================================
+
+nifi-processors/ExtractTSMetadata_fixed.groovy
+  - Groovy script for NiFi ExecuteScript processor
+  - Extracts metadata from EVERY MISB frame in TS files
+  - Outputs: Attributes (summary) + JSON content (all frames)
+  - Size: ~8 KB
+
+nifi-processors/ExtractNITFMetadata_fixed.groovy
+  - Groovy script for NiFi ExecuteScript processor
+  - Extracts all NITF header metadata
+  - Outputs: Attributes with NITF fields
+  - Size: ~6 KB
+
+DOCUMENTATION
+=============
+
+README_PACKAGE.md
+  - Package overview and structure
+  - Quick start instructions
+  - Common use cases
+
+documentation/QUICK_START.md
+  - 5-minute setup guide
+  - Step-by-step NiFi configuration
+  - Quick verification tests
+
+documentation/README.md
+  - Complete reference documentation (15 pages)
+  - Installation instructions
+  - ExifTool setup guide
+  - Full metadata field reference
+  - Usage examples and patterns
+  - Troubleshooting guide
+  - Performance considerations
+
+documentation/IMPLEMENTATION_SUMMARY.md
+  - Technical implementation details
+  - Component verification status
+  - Known issues and workarounds
+  - Files delivered checklist
+
+AUTOMATION SCRIPTS (Optional)
+==============================
+
+automation-scripts/setup_nifi_processors.py
+  - Creates ExecuteScript processors via NiFi REST API
+  - Configures script paths automatically
+  - Python 3.x required
+
+automation-scripts/create_test_flow.py
+  - Builds complete test flow automatically
+  - Creates GetFile, ExecuteScript, LogAttribute processors
+  - Connects all processors
+
+automation-scripts/start_processors.py
+  - Starts/stops all processors in the flow
+  - Uses NiFi REST API
+
+automation-scripts/test_metadata_extraction.py
+  - Comprehensive end-to-end test suite
+  - Validates metadata extraction
+  - Generates detailed test reports
+
+automation-scripts/check_flow_stats.py
+  - Monitors processor statistics
+  - Checks flowfile throughput
+  - Displays bulletins and errors
+
+TEST DATA
+=========
+
+test-data/TEST_DATA_LOCATION.txt
+  - Points to real MISB/NITF test files
+  - Location: C:\Users\mathe\Desktop\HeleusDev\mft\samples\...
+  - Includes 4 verified test files:
+    * niagra_falls_final_with_klv.ts (66 MB, 5390 frames)
+    * tindal_final_with_klv.ts
+    * canberra.nitf
+    * tindal.nitf
+
+VERIFIED COMPONENTS
+===================
+
+✅ ExifTool integration - Tested and working
+✅ Groovy scripts - Syntactically correct, production-ready
+✅ MISB frame extraction - Verified with real files
+✅ NITF header extraction - Verified with real files
+✅ JSON output generation - Validated format
+✅ Automation scripts - All operational
+✅ Documentation - Complete and comprehensive
+
+DEPENDENCIES
+============
+
+Required:
+- Apache NiFi 1.27.x or 2.x
+- ExifTool (Phil Harvey's Image-ExifTool)
+- Perl (for ExifTool)
+
+Optional (for automation scripts):
+- Python 3.x
+- requests library (pip install requests)
+
+INSTALLATION SUMMARY
+====================
+
+1. Install ExifTool and create batch wrapper
+2. Copy Groovy scripts to NiFi-accessible location
+3. Create ExecuteScript processors in NiFi
+4. Configure with script file paths
+5. Test with provided sample files
+
+Full instructions: See documentation/QUICK_START.md
+
+SUPPORT
+=======
+
+ExifTool: https://exiftool.org/
+MISB Standards: https://gwg.nga.mil/misb/
+NITF Docs: https://www.gwg.nga.mil/ntb/baseline/docs/NITF_Standard/
+
+NOTES
+=====
+
+- Scripts use Windows batch file execution (cmd /c)
+- For Linux, modify exiftool command to call directly
+- Test files contain real MISB metadata verified by ExifTool
+- All frame-by-frame data preserved in JSON output
+- Attributes provide summary for quick routing/filtering
+
+================================================
+End of Manifest

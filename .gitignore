@@ -1,0 +1,21 @@
+# Test data and temp files
+*.ts
+*.nitf
+*.tmp
+test-output/
+nifi-test-data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
